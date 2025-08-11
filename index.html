@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift for You</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+    #loginBox, #giftBoxContainer {
+        text-align: center;
+    }
+    input {
+        padding: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        background: #ff4081;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    #giftBox {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        background: #ff4081;
+        border-radius: 10px;
+        animation: bounce 1s infinite alternate;
+    }
+    #lid {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        width: 200px;
+        height: 40px;
+        background: #e91e63;
+        border-radius: 10px 10px 0 0;
+        transition: transform 1s ease;
+    }
+    #message {
+        font-size: 28px;
+        font-weight: bold;
+        color: white;
+        display: none;
+        margin-top: 20px;
+        animation: fadeIn 1s ease forwards;
+    }
+    @keyframes bounce {
+        to { transform: translateY(-10px); }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.5); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: yellow;
+        animation: fall 2s linear forwards;
+    }
+    @keyframes fall {
+        to {
+            transform: translateY(300px) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div id="loginBox">
+    <h2>Enter Password to Open Your Gift</h2>
+    <input type="password" id="password" placeholder="Password">
+    <br>
+    <input type="text" id="customMessage" placeholder="Type your greeting here">
+    <br>
+    <button onclick="checkPassword()">Open Gift</button>
+</div>
+
+<div id="giftBoxContainer" style="display:none;">
+    <div id="giftBox">
+        <div id="lid"></div>
+    </div>
+    <div id="message"></div>
+</div>
+
+<script>
+const correctPassword = "Gift2025"; // Change password here
+
+function checkPassword() {
+    const inputPass = document.getElementById("password").value;
+    const customMsg = document.getElementById("customMessage").value || "Happy Birthday!";
+    if (inputPass === correctPassword) {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("giftBoxContainer").style.display = "block";
+        document.getElementById("message").innerText = customMsg;
+        setTimeout(openGift, 1000);
+    } else {
+        alert("Wrong password!");
+    }
+}
+
+function openGift() {
+    document.getElementById("lid").style.transform = "rotate(-45deg) translateY(-100px)";
+    launchConfetti();
+    setTimeout(() => {
+        document.getElementById("message").style.display = "block";
+    }, 1500);
+}
+
+function launchConfetti() {
+    for (let i = 0; i < 30; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.background = getRandomColor();
+        confetti.style.left = Math.random() * 200 + "px";
+        confetti.style.top = "0px";
+        confetti.style.animationDuration = (Math.random() * 2 + 1) + "s";
+        document.getElementById("giftBox").appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+
+function getRandomColor() {
+    const colors = ["#ff0", "#0f0", "#0ff", "#f0f", "#ff6600"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+</script>
+
+</body>
+</html>
